@@ -1,0 +1,3 @@
+# Le .gitignore complet est à la racine du dépôt.
+# Ne restent ici que les exclusions propres au module Maven.
+target/

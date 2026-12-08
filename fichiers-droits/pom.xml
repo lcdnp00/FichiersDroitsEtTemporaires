@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>org.example</groupId>
+    <artifactId>fichiers-droits</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <name>Fichiers, droits et temporaires</name>
+    <description>
+        Démonstrateurs CWE-276, CWE-732, CWE-377 et CWE-459 : chaque faille
+        accompagnée de sa version corrigée, avec relevé des droits réellement
+        obtenus à l'exécution.
+    </description>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <exec.mainClass>org.example.Main</exec.mainClass>
+    </properties>
+
+    <build>
+        <plugins>
+            <!-- mvn compile exec:java  -> lance les quatre démonstrateurs -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <mainClass>${exec.mainClass}</mainClass>
+                    <!-- sorties accentuées lisibles sous Windows -->
+                    <systemProperties>
+                        <systemProperty>
+                            <key>stdout.encoding</key>
+                            <value>UTF-8</value>
+                        </systemProperty>
+                    </systemProperties>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
